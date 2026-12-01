@@ -1,7 +1,7 @@
 # Targets: dev (local, code mounted), app (production PHP-FPM), web (production Nginx with compiled assets),
 # server (Nginx + PHP-FPM in one container, for Kamal).
 
-FROM php:8.5-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
@@ -48,7 +48,7 @@ CMD ["php-fpm"]
 HEALTHCHECK --interval=10s --timeout=3s --retries=5 CMD pgrep -f "php-fpm: master" > /dev/null || exit 1
 
 
-FROM nginx:1.27-alpine AS web
+FROM nginx:1.31-alpine AS web
 
 COPY docker/conf/nginx/production.conf /etc/nginx/conf.d/default.conf
 COPY --from=app /var/www/public /var/www/public
